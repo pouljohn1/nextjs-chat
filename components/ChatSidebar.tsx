@@ -1,11 +1,27 @@
 import { Sidebar, SidebarContent } from "./ui/sidebar";
-import { MessageSquare } from "lucide-react";
+import { Button } from "./ui/button";
+import { Plus, MessageSquare } from "lucide-react";
 import { Chat } from "@/types/chat";
+import { createChatAction } from "@/actions/chat";
 
 export default function ChatSidebar({ chats }: { chats: Chat[] }) {
   return (
     <Sidebar>
       <SidebarContent className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-xl font-bold">Chat App</h1>
+
+          <form action={createChatAction.bind(null, 'New Chat')}>
+            <Button
+              className="w-full justify-start gap-2"
+              variant="outline"
+              type="submit"
+            >
+              <Plus className="size-4" />
+              New Chat
+            </Button>
+          </form>
+        </div>
         <div className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold text-muted-foreground px-2">
             Recent Chats
