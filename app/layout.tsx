@@ -34,7 +34,7 @@ export default async function RootLayout({
       >
         <SidebarProvider>
           <ChatSidebar chats={chats} />
-          <main className="flex-1 overflow-auto">
+          <main className="flex-1 overflow-auto bg-white dark:bg-black">
             {children}
           </main>
         </SidebarProvider>

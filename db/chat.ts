@@ -18,10 +18,14 @@ export async function createChat(title: string) {
     id: chats.length > 0 ? Math.max(...chats.map(c => c.id)) + 1 : 1, 
     title, 
     timestamp: new Date().toISOString() 
-  };
+  }; 
   chats.push(newChat);
   await writeContent<Chat[]>('chats.json', chats);
   updateTag('chats');
   return newChat;
 }
+
+export async function getChat(id: number) {
+  const chats = await readContent<Chat[]>('chats.json') ?? [];
+  return chats.find(chat => chat.id === id);
 }

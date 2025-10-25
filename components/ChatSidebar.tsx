@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import { Plus, MessageSquare } from "lucide-react";
 import { Chat } from "@/types/chat";
 import { createChatAction } from "@/actions/chat";
+import Link from "next/link";
 
 export default function ChatSidebar({ chats }: { chats: Chat[] }) {
   return (
@@ -29,9 +30,10 @@ export default function ChatSidebar({ chats }: { chats: Chat[] }) {
           {chats.length > 0 ? (
             <div className="flex flex-col gap-1">
               {chats.map((chat) => (
-                <button
+                <Link
                   key={chat.id}
                   className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-accent transition-colors"
+                  href={`/chat/${chat.id}`}
                 >
                   <MessageSquare className="size-4 mt-0.5 shrink-0 text-muted-foreground" />
                   <div className="flex flex-col gap-0.5 min-w-0 flex-1">
@@ -42,7 +44,7 @@ export default function ChatSidebar({ chats }: { chats: Chat[] }) {
                       {chat.timestamp}
                     </span>
                   </div>
-                </button>
+                </Link>
               ))}
             </div>
           ) : (
